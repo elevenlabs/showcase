@@ -1,0 +1,86 @@
+---
+title: repovoice
+description: Connect any application repo to an ElevenLabs voice agent in minutes with auto-generated MCP tools and policy guardrails.
+authorIds:
+  - navadeep-marella
+categories:
+  - agents
+  - text-to-speech
+isFeatured: false
+date: "2026-11-28"
+image: /images/repovoice.jpg
+repoUrl: https://github.com/Sujith8257/repovoice
+videoUrl: https://drive.google.com/file/d/1BqTxjM40zKtSnAi7iA70fwEBLFSoknlB/view?usp=sharing
+---
+
+# repovoice
+
+## Overview
+
+`repovoice` (`@voice-infra-mcp`) is an open-source, local-first infrastructure layer that connects any application repository to an ElevenLabs voice agent in minutes — without manually building MCP servers, audio pipelines, or access-control guardrails.
+
+Paste `ELEVENLABS_API_KEY` and run `voice-mcp init` + `voice-mcp dev`: `repovoice` scans your repository's routes, automatically provisions your ElevenLabs Conversational AI agent and client tools via API, and enforces risk-based policies (`read` / `write` / `destructive`) with human-in-the-loop confirmation tokens.
+
+## Key Features
+
+- **Zero-Config ElevenLabs Provisioning:** Automatically creates client tools (`POST /v1/convai/tools`) and a Conversational AI agent (`POST /v1/convai/agents/create`) from your app's discovered routes using only `ELEVENLABS_API_KEY`.
+- **Multi-Framework Route Scanner:** Auto-discovers endpoints from OpenAPI/Swagger specs, Express/Fastify, Next.js App Router, FastAPI, Flask, and Go repositories.
+- **Policy Engine & Confirmation Gates:** Classifies tools as `read`, `write`, or `destructive`, pauses destructive calls with single-use `confirmationToken` approvals in the UI, and writes a JSONL audit log.
+- **Modular ElevenLabs TTS Pipeline:** Supports pairing ElevenLabs Text-to-Speech (`/v1/text-to-speech/{voice_id}`) with Groq, OpenAI, or Ollama STT/LLM pipelines.
+- **Browser Voice Client & SDKs:** Includes a zero-dependency Web Audio browser client (`examples/voice-web/index.html`), stdio MCP serving (`voice-mcp serve`), and TypeScript/Python WebSocket SDKs.
+
+## How It Works
+
+```text
+Browser / SDK Client (WS :4100)
+        │
+        ▼
+Voice Runtime (ElevenLabsAdapter / ModularPipelineAdapter)
+        │  client_tool_call → POST /tools/call
+        ▼
+MCP Gateway & PolicyEngine (:4101)
+        │  read / write / destructive + confirmationToken + audit.jsonl
+        ▼
+Your Local Application (HTTP API)
+```
+
+## Technologies Used
+
+- **ElevenLabs Conversational AI API** (WebSocket audio/text streaming, `client_tool_call` / `client_tool_result`, programmatic agent & client-tool provisioning)
+- **ElevenLabs Text-to-Speech API** (`/v1/text-to-speech/{voice_id}`)
+- TypeScript, Node.js, Fastify, Zod, WebSockets (`ws`), Model Context Protocol SDK (`@modelcontextprotocol/sdk`)
+
+## Getting Started
+
+```bash
+git clone https://github.com/Sujith8257/repovoice.git
+cd repovoice
+npm install && npm run build
+
+# 1. Start the included example Todo API
+node examples/todo-app/server.mjs
+
+# 2. Initialize & start the voice stack with ElevenLabs
+export ELEVENLABS_API_KEY="YOUR_ELEVENLABS_API_KEY"
+node packages/cli/dist/index.js init examples/todo-app --template elevenlabs
+node packages/cli/dist/index.js policy read-write --dir examples/todo-app
+node packages/cli/dist/index.js dev --dir examples/todo-app --target-url http://127.0.0.1:3000
+
+# 3. Open examples/voice-web/index.html in your browser, click Connect → Start Mic, and speak!
+```
+
+## Demo
+
+- **Repository:** https://github.com/Sujith8257/repovoice
+- **Browser Voice UI:** `examples/voice-web/index.html` (live 16kHz PCM16 mic streaming, tool call trace, and Approve/Deny confirmation gates)
+- **Demo Video / Screenshots:** https://drive.google.com/file/d/1BqTxjM40zKtSnAi7iA70fwEBLFSoknlB/view?usp=sharing
+
+## Future Plans
+
+- Persist and reuse auto-provisioned ElevenLabs agent IDs across sessions
+- Add `voice-mcp validate` pre-flight diagnostics and Gemini Live adapter
+- Publish `@voice-infra-mcp/*` packages to npm for zero-clone `npx` usage
+
+## Acknowledgments
+
+Built by Navadeep Marella, Sujith Gopi ([Sujith8257](https://github.com/Sujith8257)), and Aditya Tummala.
