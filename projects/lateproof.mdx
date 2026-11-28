@@ -1,0 +1,59 @@
+---
+title: LateProof - Train Delay Copilot
+description: Live train delays, rights and verifiable delay certificates sealed on Solana, with a monthly summary read aloud by an ElevenLabs voice.
+authorIds:
+  - adrienboulay
+categories:
+  - text-to-speech
+  - speech-to-text
+isFeatured: false
+date: "2026-11-28"
+image: /images/lateproof.jpg
+demoUrl: https://adrienboulay.github.io/lateproof/app.html#/demo
+repoUrl: https://github.com/adrienboulay/lateproof
+videoUrl: https://youtu.be/bprK2UhxoTc
+---
+
+# LateProof
+
+## Overview
+
+French trains are often late. LateProof tells commuters what to take instead, what compensation they are owed, and proves the delay to their employer with a certificate anyone can verify in their browser, checked against a daily fingerprint sealed on Solana.
+
+ElevenLabs gives the app its voice: a monthly summary of the delays you lived through, read aloud, and voice questions to Gus, the in-app train copilot, on browsers that have no built-in dictation.
+
+## Key Features
+
+- Live delays for every SNCF train in France, plus RER, Transilien, metro and tram in Île-de-France, refreshed every 2 minutes
+- Gus, a copilot that answers by text or voice from live data (line status, next departures, a train by number, strikes, passenger rights)
+- Delay certificates signed on the phone, with selective disclosure, verifiable without an account
+- A monthly summary as a story image, read aloud by an ElevenLabs voice and downloadable as MP3
+- A public ranking of the least punctual lines for the press
+
+## How It Works
+
+- **Text to Speech:** a Supabase Edge Function writes a short script from the month's numbers and calls `POST /v1/text-to-speech/{voice_id}` with `eleven_flash_v2_5` (`mp3_44100_64`). Only numbers are sent (trip count, minutes lost, amount owed), never stations or trains, and the function rejects any other input. A per-visitor and a global daily quota protect the plan; the browser's speech synthesis is the fallback.
+- **Speech to Text:** on browsers without the Web Speech API (Firefox, Brave), the recorded question is sent to `POST /v1/speech-to-text` (Scribe), transcribed, then discarded.
+- The rest of the stack: our own real-time recorder (SNCF GTFS-RT, Île-de-France Mobilités PRIM) in Postgres, a Solana program (Anchor) that stores one Merkle root of the day's delays every night, and an x402 API that AI agents pay per call in USDC.
+
+## Technologies Used
+
+- ElevenLabs API: Text to Speech (Flash v2.5), Speech to Text (Scribe)
+- Supabase (Postgres, Storage, Edge Functions on Deno)
+- Solana (Anchor program on devnet), x402
+- Vanilla JavaScript web app on GitHub Pages, Leaflet map
+
+## Getting Started
+
+Try the 30-second demo, no train needed: https://adrienboulay.github.io/lateproof/app.html#/demo, then open "My month" and tap "Listen to my month".
+
+To run it yourself, see the repository README (setup for the program, recorder, Edge Functions and site).
+
+## Future Plans
+
+- A conversational voice mode for Gus, so a stranded traveller can ask for a plan B hands-free
+- Native mobile app with background trip tracking
+
+## Acknowledgments
+
+Built solo for the Dev3pack Global Hackathon (November 2026). Data from SNCF open data and Île-de-France Mobilités.
