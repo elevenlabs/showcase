@@ -1,0 +1,34 @@
+---
+title: Sub-900ms Self-Hosted AI Voice Receptionist (ElevenLabs + n8n + Caddy)
+description: Open-source Docker Compose blueprint combining ElevenLabs streaming TTS/Conversational AI with self-hosted n8n, PostgreSQL 16, and Caddy zero-buffer SSE proxies.
+authorIds:
+  - yuanqiang-leng
+categories:
+  - agents
+  - text-to-speech
+isFeatured: false
+date: "2026-11-30"
+image: /images/nodebudget-voice-receptionist.png
+demoUrl: https://nodebudget.dev/guides/ai-voice-agent-latency-budget-900ms/
+repoUrl: https://github.com/a895047059/stackpilot-ai-docker-templates/tree/main/ai-voice-receptionist-n8n-elevenlabs
+---
+
+# Sub-900ms Self-Hosted AI Voice Receptionist (ElevenLabs + n8n + Caddy)
+
+## Overview
+
+Most self-hosted AI voice receptionist prototypes feel robotic not because of model quality, but because reverse-proxy buffering and slow synchronous webhooks push mouth-to-ear latency past 2.5 seconds.
+
+This MIT-licensed Docker Compose stack pairs **ElevenLabs streaming voice synthesis** with a hardened self-hosted **n8n + PostgreSQL 16 + Caddy 2.8** backend configured with `flush_interval -1` and strict RAM/swap guardrails, keeping end-to-end turn latency under **900 ms** on a $4–$8/month Linux VPS.
+
+## Key Features
+
+- **Zero-Buffer Streaming Webhooks**: Caddy 2.8 automatic TLS with `flush_interval -1` eliminates Nginx-style proxy chunk stalls on ElevenLabs audio streams.
+- **Production PostgreSQL 16 + Swap Guardrails**: Prevents `SQLITE_BUSY` drops and Exit Code 137 OOM kills during concurrent inbound calls.
+- **Reproducible Latency Waterfall & Cost Model**: Full 900 ms stage-by-stage timing breakdown plus an interactive self-hosted vs SaaS cost calculator on [NodeBudget](https://nodebudget.dev/).
+
+## How It Works
+
+1. Clone the MIT template directory from `a895047059/stackpilot-ai-docker-templates/ai-voice-receptionist-n8n-elevenlabs`.
+2. Configure `.env` with your `ELEVENLABS_API_KEY`, PostgreSQL credentials, and webhook domain.
+3. Run `docker compose up -d` to launch n8n, PostgreSQL 16, and Caddy automatic HTTPS with zero-buffer streaming enabled.
