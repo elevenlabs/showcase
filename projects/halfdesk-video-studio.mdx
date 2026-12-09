@@ -1,0 +1,59 @@
+---
+title: Video Studio for Halfdesk
+description: A free, open-source video studio on your own computer. Plan, script, voice with ElevenLabs, caption and render YouTube videos and Shorts.
+authorIds:
+  - yossuf-yahia
+categories:
+  - text-to-speech
+isFeatured: false
+date: "2026-12-09"
+image: /images/halfdesk-video-studio.png
+demoUrl: https://halfdesk.io/suites/video-studio
+repoUrl: https://github.com/ArtKeyAi/halfdesk-video-studio
+videoUrl: https://www.youtube.com/watch?v=s4A4VwSvBfo
+---
+
+# Video Studio for Halfdesk
+
+## Overview
+
+Video Studio is a free, open-source (Apache-2.0) AI Suite for [Halfdesk](https://halfdesk.io), an open-source desktop app that turns AI workflows into real apps on your own computer. Its source is at [ArtKeyAi/halfdesk-video-studio](https://github.com/ArtKeyAi/halfdesk-video-studio). It takes a video from an idea to a file that's ready to post: YouTube long-form (16:9) and Shorts, Reels and TikTok (9:16).
+
+Your own agent (Claude Code, Codex, OpenCode or Antigravity) does the thinking: ideas, hooks, scripts and storyboards. The studio's actions do the exact work on your machine: the voice, timed captions, motion graphics, the edit and the render.
+
+ElevenLabs powers the **Studio voiceover**. It voices the script with an ElevenLabs voice and uses the character timestamps that come back to time every word, so the captions highlight in step with the voice.
+
+## Key Features
+
+- **Studio voiceover with ElevenLabs:** voices the script with any ElevenLabs voice ID on `eleven_multilingual_v2`, one sentence at a time.
+- **Word-timed captions from ElevenLabs timestamps:** the character timestamps become word timings, which drive the highlighted captions and the storyboard's scene timing.
+- **Nothing is spent without your click:** the voiceover is a paid action behind a money gate. It shows its price and waits for your approval, and only that action gets your ElevenLabs key.
+- **The rest of the studio:** an idea bank with hooks, a release calendar, scripts that never invent facts, storyboards with motion graphics, footage and music with their licences, GPU renders with ffmpeg, and thumbnails checked for how they read on a phone.
+
+## How It Works
+
+The studio calls `POST /v1/text-to-speech/{voice_id}/with-timestamps` for each sentence of the script. It saves the audio, then walks the returned `alignment` (characters with their start times) to build words with start times. Those words feed the caption track and the scene cuts, so the voice, captions and pictures line up without a separate transcription pass.
+
+Halfdesk's gates keep the cost in view: the action declares its price per 1,000 characters, and Halfdesk asks before it runs. Your key is stored in the system keychain and passed only to that one action.
+
+## Technologies Used
+
+- ElevenLabs Text to Speech API (`with-timestamps`, `eleven_multilingual_v2`)
+- Halfdesk (Electron, Apache-2.0) and its AI Suite format
+- ffmpeg for the edit, captions and render
+- Microsoft Edge or Chrome for motion graphics and thumbnails
+- Your own coding agent for the writing
+
+## Getting Started
+
+1. Download Halfdesk from [halfdesk.io/download](https://halfdesk.io/download) (Windows, macOS, Linux).
+2. Open [Video Studio](https://halfdesk.io/suites/video-studio) and click **Open in Halfdesk**.
+3. Add your ElevenLabs API key in Connect, then pick **Studio voiceover** on a video.
+
+## Demo
+
+The [Bhived YouTube channel](https://www.youtube.com/@Bhived) is made with Video Studio: long-form explainers and Shorts about AI coding agents.
+
+## Future Plans
+
+- Chain suites together, so a blog post from SEO Studio becomes a voiced short in Video Studio.
