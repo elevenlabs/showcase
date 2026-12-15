@@ -21,23 +21,6 @@ Speakeroo is a free AI speaking coach that runs in the browser. You speak, and i
 
 The code is not public, so there is no repository link. The live app is free to try at [speakeroo.app](https://speakeroo.app).
 
-## Key Features
-
-- Practice modes: conversation, read aloud, impromptu speaking, shadowing and recording
-- Instant scored feedback on pronunciation, fluency, grammar, vocabulary, pace and filler words
-- Model audio in American, Australian and British English accents
-
-## More Details
-
-- Modes: conversation, read aloud, impromptu, shadowing, listen and speak, and recording
-- Each session ends with an overall score, strengths and issues, plus a transcript and metrics tab
-- An issues screen tracks recurring problems, such as an unclear final -ing, across sessions
-- Available on the web, iOS and Android
-
-## How It Works
-
-A build-time script generates the model audio with the ElevenLabs API, one clip per exercise line and per conversation opening, in a chosen English dialect. The clips are stored with the app and play back during practice, so learners get natural audio without a synthesis call on every session.
-
 ## Technologies Used
 
 - ElevenLabs API (text-to-speech, English voices for American, Australian and British accents)
@@ -61,11 +44,13 @@ A build-time script generates the model audio with the ElevenLabs API, one clip 
   />
 </AspectRatio>
 
-## Using the App
+## How It Works
 
 ### 1. Pick a mode and speak
 
 Choose from six practice modes: conversation, read aloud, impromptu, shadowing, listen and speak, or recording. In conversation mode the AI partner opens with a spoken line. The learner talks for a few turns, then taps Finish.
+
+Model audio comes in American, Australian and British English accents. A build-time script generates it with the ElevenLabs API, one clip per exercise line and per conversation opening, in a chosen English dialect. The clips are stored with the app and play back during practice, so learners get natural audio without a synthesis call on every session.
 
 <figure className="flex flex-col gap-4">
   <Image
@@ -83,7 +68,7 @@ Choose from six practice modes: conversation, read aloud, impromptu, shadowing, 
 
 ### 2. Get a score and a plan
 
-Every take ends with an overall score, what went well and what to level up next. A refined version of the transcript shows each change: fillers cut, grammar fixed and the point moved to the front.
+Every take ends with an instant overall score, what went well and what to level up next. A refined version of the transcript shows each change: fillers cut, grammar fixed and the point moved to the front.
 
 <figure className="flex flex-col gap-4">
   <Image
@@ -119,7 +104,7 @@ A performance breakdown scores pace, grammar, pronunciation and coherence, each 
 
 ### 4. Fix it word by word
 
-The transcript marks each grammar slip and mispronounced sound with a short explanation of how to improve. Read aloud mode marks missed, extra and mispronounced words. Weak words such as hedges and qualifiers come with a stronger alternative.
+The transcript marks each grammar slip and mispronounced sound with a short explanation of how to improve. Read aloud mode marks missed, extra and mispronounced words. Weak words such as hedges and qualifiers come with a stronger alternative. An issues screen tracks recurring problems, such as an unclear final -ing, across sessions.
 
 <figure className="flex flex-col gap-4">
   <Image
