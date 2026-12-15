@@ -61,55 +61,76 @@ A build-time script generates the model audio with the ElevenLabs API, one clip 
   />
 </AspectRatio>
 
-## Screenshots
+## Using the App
 
-<div className="my-6 grid grid-cols-2 gap-4">
-  <figure className="flex flex-col gap-2">
-    <Image
-      src="/images/speakeroo-modes.png"
-      width="540"
-      height="960"
-      alt="Speakeroo practice modes: Conversation, Read Aloud, Impromptu, Shadowing, Listen and Speak and Recording"
-      className="w-full overflow-hidden rounded-lg border"
-    />
-    <figcaption className="text-center text-sm text-gray-500">
-      Six practice modes
-    </figcaption>
-  </figure>
-  <figure className="flex flex-col gap-2">
-    <Image
-      src="/images/speakeroo-conversation.png"
-      width="540"
-      height="960"
-      alt="Speakeroo conversation mode with an audio opening line from the AI partner"
-      className="w-full overflow-hidden rounded-lg border"
-    />
-    <figcaption className="text-center text-sm text-gray-500">
-      Conversation opening line as model audio
-    </figcaption>
-  </figure>
-  <figure className="flex flex-col gap-2">
-    <Image
-      src="/images/speakeroo-feedback.png"
-      width="540"
-      height="960"
-      alt="Speakeroo session results with an overall score and pace, grammar and coherence scores"
-      className="w-full overflow-hidden rounded-lg border"
-    />
-    <figcaption className="text-center text-sm text-gray-500">
-      Scored feedback after each session
-    </figcaption>
-  </figure>
-  <figure className="flex flex-col gap-2">
-    <Image
-      src="/images/speakeroo-issues.png"
-      width="540"
-      height="960"
-      alt="Speakeroo issues screen tracking recurring pronunciation problems across sessions"
-      className="w-full overflow-hidden rounded-lg border"
-    />
-    <figcaption className="text-center text-sm text-gray-500">
-      Recurring issues tracked across sessions
-    </figcaption>
-  </figure>
-</div>
+### 1. Pick a mode and speak
+
+Choose from six practice modes: conversation, read aloud, impromptu, shadowing, listen and speak, or recording. In conversation mode the AI partner opens with a spoken line. The learner talks for a few turns, then taps Finish.
+
+<figure className="flex flex-col gap-4">
+  <Image
+    src="/images/speakeroo-app.png"
+    width="2244"
+    height="1004"
+    alt="Speakeroo app screens: practice modes, a conversation, a scored session and tracked issues"
+    className="mt-2 w-full overflow-hidden rounded-lg border"
+  />
+
+  <figcaption className="text-center text-sm text-gray-500">
+    Practice modes, conversation, session score and tracked issues
+  </figcaption>
+</figure>
+
+### 2. Get a score and a plan
+
+Every take ends with an overall score, what went well and what to level up next. A refined version of the transcript shows each change: fillers cut, grammar fixed and the point moved to the front.
+
+<figure className="flex flex-col gap-4">
+  <Image
+    src="/images/speakeroo-score.png"
+    width="1600"
+    height="957"
+    alt="Speakeroo overall score, refined transcript with tracked changes and issues list"
+    className="mt-2 w-full overflow-hidden rounded-lg border"
+  />
+
+  <figcaption className="text-center text-sm text-gray-500">
+    Score, refined transcript and habits to fix (illustrative example)
+  </figcaption>
+</figure>
+
+### 3. See what was measured
+
+A performance breakdown scores pace, grammar, pronunciation and coherence, each with a note on what to change. Speaking metrics chart words per minute and count pauses and filler words. Delivery and rhetoric views show where the voice landed and which lines worked.
+
+<figure className="flex flex-col gap-4">
+  <Image
+    src="/images/speakeroo-metrics.png"
+    width="1600"
+    height="957"
+    alt="Speakeroo performance breakdown, speaking metrics, delivery and rhetoric views"
+    className="mt-2 w-full overflow-hidden rounded-lg border"
+  />
+
+  <figcaption className="text-center text-sm text-gray-500">
+    Breakdown, metrics, delivery and rhetoric (illustrative example)
+  </figcaption>
+</figure>
+
+### 4. Fix it word by word
+
+The transcript marks each grammar slip and mispronounced sound with a short explanation of how to improve. Read aloud mode marks missed, extra and mispronounced words. Weak words such as hedges and qualifiers come with a stronger alternative.
+
+<figure className="flex flex-col gap-4">
+  <Image
+    src="/images/speakeroo-words.png"
+    width="1600"
+    height="957"
+    alt="Speakeroo transcript marking, accent analysis, read aloud accuracy and weak words"
+    className="mt-2 w-full overflow-hidden rounded-lg border"
+  />
+
+  <figcaption className="text-center text-sm text-gray-500">
+    Transcript, accent analysis, read aloud and weak words (illustrative example)
+  </figcaption>
+</figure>
