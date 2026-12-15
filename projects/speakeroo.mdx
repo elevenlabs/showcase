@@ -9,6 +9,7 @@ isFeatured: false
 date: "2026-12-16"
 image: /images/speakeroo.png
 demoUrl: https://speakeroo.app
+videoUrl: https://youtu.be/NyZSK5lzRdw
 xUrl: https://x.com/speakeroo_app/status/2123181164710199465
 ---
 
@@ -26,6 +27,13 @@ The code is not public, so there is no repository link. The live app is free to 
 - Instant scored feedback on pronunciation, fluency, grammar, vocabulary, pace and filler words
 - Model audio in American, Australian and British English accents
 
+## More Details
+
+- Modes: conversation, read aloud, impromptu, shadowing, listen and speak, and recording
+- Each session ends with an overall score, strengths and issues, plus a transcript and metrics tab
+- An issues screen tracks recurring problems, such as an unclear final -ing, across sessions
+- Available on the web, iOS and Android
+
 ## How It Works
 
 A build-time script generates the model audio with the ElevenLabs API, one clip per exercise line and per conversation opening, in a chosen English dialect. The clips are stored with the app and play back during practice, so learners get natural audio without a synthesis call on every session.
@@ -35,6 +43,73 @@ A build-time script generates the model audio with the ElevenLabs API, one clip 
 - ElevenLabs API (text-to-speech, English voices for American, Australian and British accents)
 - Browser voice input for the learner's speech
 
+## Get the App
+
+- Web: [speakeroo.app](https://speakeroo.app)
+- iOS: [App Store](https://apps.apple.com/us/app/speakeroo-speaking-practice/id6808503014)
+- Android: [Google Play](https://play.google.com/store/apps/details?id=app.speakeroo)
+
 ## Demo
 
-Try it at [speakeroo.app](https://speakeroo.app).
+<AspectRatio ratio={16 / 9} className="my-4">
+  <iframe
+    src="https://www.youtube.com/embed/NyZSK5lzRdw"
+    title="Speakeroo demo video"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    className="h-full w-full rounded-md"
+  />
+</AspectRatio>
+
+## Screenshots
+
+<div className="my-6 grid grid-cols-2 gap-4">
+  <figure className="flex flex-col gap-2">
+    <Image
+      src="/images/speakeroo-modes.png"
+      width="540"
+      height="960"
+      alt="Speakeroo practice modes: Conversation, Read Aloud, Impromptu, Shadowing, Listen and Speak and Recording"
+      className="w-full overflow-hidden rounded-lg border"
+    />
+    <figcaption className="text-center text-sm text-gray-500">
+      Six practice modes
+    </figcaption>
+  </figure>
+  <figure className="flex flex-col gap-2">
+    <Image
+      src="/images/speakeroo-conversation.png"
+      width="540"
+      height="960"
+      alt="Speakeroo conversation mode with an audio opening line from the AI partner"
+      className="w-full overflow-hidden rounded-lg border"
+    />
+    <figcaption className="text-center text-sm text-gray-500">
+      Conversation opening line as model audio
+    </figcaption>
+  </figure>
+  <figure className="flex flex-col gap-2">
+    <Image
+      src="/images/speakeroo-feedback.png"
+      width="540"
+      height="960"
+      alt="Speakeroo session results with an overall score and pace, grammar and coherence scores"
+      className="w-full overflow-hidden rounded-lg border"
+    />
+    <figcaption className="text-center text-sm text-gray-500">
+      Scored feedback after each session
+    </figcaption>
+  </figure>
+  <figure className="flex flex-col gap-2">
+    <Image
+      src="/images/speakeroo-issues.png"
+      width="540"
+      height="960"
+      alt="Speakeroo issues screen tracking recurring pronunciation problems across sessions"
+      className="w-full overflow-hidden rounded-lg border"
+    />
+    <figcaption className="text-center text-sm text-gray-500">
+      Recurring issues tracked across sessions
+    </figcaption>
+  </figure>
+</div>
