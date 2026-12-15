@@ -1,0 +1,9 @@
+name: Speakeroo
+avatar: "https://speakeroo.app/apple-touch-icon.png"
+url: "https://speakeroo.app"
+bio: "Free AI speaking coach for English learners and public speakers"
+location: "Sydney, Australia"
+isElevenLabs: false
+socials:
+  - label: X
+    url: "https://x.com/speakeroo_app"
