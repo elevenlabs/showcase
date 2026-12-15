@@ -1,0 +1,121 @@
+---
+title: Speakeroo
+description: Free AI speaking coach with scored feedback on pronunciation and fluency. ElevenLabs voices model the sentences you practise in three English accents.
+authorIds:
+  - speakeroo
+categories:
+  - text-to-speech
+isFeatured: false
+date: "2026-12-16"
+image: /images/speakeroo.png
+demoUrl: https://speakeroo.app
+videoUrl: https://youtu.be/NyZSK5lzRdw
+xUrl: https://x.com/speakeroo_app/status/2123181164710199465
+---
+
+# Speakeroo
+
+## Overview
+
+Speakeroo is a free AI speaking coach that runs in the browser. You speak, and it scores pronunciation, fluency, grammar, vocabulary, pace and filler words. ElevenLabs text-to-speech provides the model audio that learners listen to and copy: the lines in the exercises and the opening lines of the AI conversation partner.
+
+The code is not public, so there is no repository link. The live app is free to try at [speakeroo.app](https://speakeroo.app).
+
+## Technologies Used
+
+- ElevenLabs API (text-to-speech, English voices for American, Australian and British accents)
+- Browser voice input for the learner's speech
+
+## Get the App
+
+- Web: [speakeroo.app](https://speakeroo.app)
+- iOS: [App Store](https://apps.apple.com/us/app/speakeroo-speaking-practice/id6808503014)
+- Android: [Google Play](https://play.google.com/store/apps/details?id=app.speakeroo)
+
+## Demo
+
+<AspectRatio ratio={16 / 9} className="my-4">
+  <iframe
+    src="https://www.youtube.com/embed/NyZSK5lzRdw"
+    title="Speakeroo demo video"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    className="h-full w-full rounded-md"
+  />
+</AspectRatio>
+
+## How It Works
+
+### 1. Pick a mode and speak
+
+Choose from six practice modes: conversation, read aloud, impromptu, shadowing, listen and speak, or recording. In conversation mode the AI partner opens with a spoken line. The learner talks for a few turns, then taps Finish.
+
+Model audio comes in American, Australian and British English accents. A build-time script generates it with the ElevenLabs API, one clip per exercise line and per conversation opening, in a chosen English dialect. The clips are stored with the app and play back during practice, so learners get natural audio without a synthesis call on every session.
+
+<figure className="flex flex-col gap-4">
+  <Image
+    src="/images/speakeroo-app.png"
+    width="2244"
+    height="1004"
+    alt="Speakeroo app screens: practice modes, a conversation, a scored session and tracked issues"
+    className="mt-2 w-full overflow-hidden rounded-lg border"
+  />
+
+  <figcaption className="text-center text-sm text-gray-500">
+    Practice modes, conversation, session score and tracked issues
+  </figcaption>
+</figure>
+
+### 2. Get a score and a plan
+
+Every take ends with an instant overall score, what went well and what to level up next. A refined version of the transcript shows each change: fillers cut, grammar fixed and the point moved to the front.
+
+<figure className="flex flex-col gap-4">
+  <Image
+    src="/images/speakeroo-score.png"
+    width="1600"
+    height="957"
+    alt="Speakeroo overall score, refined transcript with tracked changes and issues list"
+    className="mt-2 w-full overflow-hidden rounded-lg border"
+  />
+
+  <figcaption className="text-center text-sm text-gray-500">
+    Score, refined transcript and habits to fix (illustrative example)
+  </figcaption>
+</figure>
+
+### 3. See what was measured
+
+A performance breakdown scores pace, grammar, pronunciation and coherence, each with a note on what to change. Speaking metrics chart words per minute and count pauses and filler words. Delivery and rhetoric views show where the voice landed and which lines worked.
+
+<figure className="flex flex-col gap-4">
+  <Image
+    src="/images/speakeroo-metrics.png"
+    width="1600"
+    height="957"
+    alt="Speakeroo performance breakdown, speaking metrics, delivery and rhetoric views"
+    className="mt-2 w-full overflow-hidden rounded-lg border"
+  />
+
+  <figcaption className="text-center text-sm text-gray-500">
+    Breakdown, metrics, delivery and rhetoric (illustrative example)
+  </figcaption>
+</figure>
+
+### 4. Fix it word by word
+
+The transcript marks each grammar slip and mispronounced sound with a short explanation of how to improve. Read aloud mode marks missed, extra and mispronounced words. Weak words such as hedges and qualifiers come with a stronger alternative. An issues screen tracks recurring problems, such as an unclear final -ing, across sessions.
+
+<figure className="flex flex-col gap-4">
+  <Image
+    src="/images/speakeroo-words.png"
+    width="1600"
+    height="957"
+    alt="Speakeroo transcript marking, accent analysis, read aloud accuracy and weak words"
+    className="mt-2 w-full overflow-hidden rounded-lg border"
+  />
+
+  <figcaption className="text-center text-sm text-gray-500">
+    Transcript, accent analysis, read aloud and weak words (illustrative example)
+  </figcaption>
+</figure>
