@@ -1,0 +1,60 @@
+---
+title: Magnitudle Voice
+description: A voice-first estimation game. ElevenLabs text-to-speech reads each question aloud, you guess the number, and score by how close you land.
+authorIds:
+  - scarlett-hayes
+categories:
+  - text-to-speech
+isFeatured: false
+date: "2026-12-18"
+image: /images/magnitudle-voice.png
+demoUrl: https://scarletthayes487.github.io/magnitudle-voice/
+repoUrl: https://github.com/scarletthayes487/magnitudle-voice
+---
+
+# Magnitudle Voice
+
+## Overview
+
+Magnitudle Voice is a voice-first take on the daily estimation game I play at [magnitudle](https://www.magnitudle.net/). Instead of reading a question on screen, you hear it. ElevenLabs text-to-speech narrates each round, you type your best guess at the number, and the game scores you by how close you land to the real answer.
+
+The demo ships with five narrated questions: how much milk goes into a wheel of Comté cheese, how heavy a rain cloud is, how many balloons lifted the house in Pixar's Up, how many steps climb the Eiffel Tower, and how many hearts an octopus has. Each reveal comes with a short fact, so a wrong guess still teaches you something.
+
+## Key Features
+
+- **Narrated rounds:** Every question is read aloud with an ElevenLabs voice, which makes the game playable without staring at the screen.
+- **Ratio scoring:** Guesses score by ratio, not exact match. Within 10% of the answer earns 100 points, within 1.5x earns 75, within 2x earns 50, and anything on the board earns 10. Estimation stays fun even when you are way off.
+- **Fact reveals:** Each answer explains the number in one line, like the 400 litres of milk behind a single wheel of Comté.
+- **Zero setup:** The whole game is one static HTML file plus MP3 clips. No build step, no dependencies, no accounts.
+
+## How It Works
+
+The narration clips were generated with the ElevenLabs Text to Speech tool, one MP3 per round, and stored in the repository's `audio/` folder. The page itself is plain HTML, CSS, and JavaScript: pressing play streams the round's clip, the guess is compared against the answer by ratio, and the score updates in place. Because the audio is pre-generated, the demo runs anywhere a static file can be hosted, and swapping in new questions only means generating new clips and editing one array.
+
+## Technologies Used
+
+- ElevenLabs Text to Speech (narration generation)
+- HTML, CSS, and vanilla JavaScript
+- GitHub Pages (hosting)
+
+## Getting Started
+
+```bash
+git clone https://github.com/scarletthayes487/magnitudle-voice.git
+cd magnitudle-voice
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000 and press play.
+
+## Demo
+
+Try the live demo above, or hear the full daily game at magnitudle.net, where a fresh estimation question lands every day.
+
+## Future Plans
+
+Next I want a daily mode that narrates the real question of the day, plus a second voice for the answer reveals so the reveal feels like a different character delivering the verdict.
+
+## Acknowledgments
+
+Thanks to the ElevenLabs team for a text-to-speech tool that made a talking game an afternoon project instead of a research project.
