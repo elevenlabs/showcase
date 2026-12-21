@@ -1,0 +1,9 @@
+name: Joe Whyte
+avatar: "https://github.com/redwagonagency.png"
+url: "https://redwagon.agency"
+bio: "Founder of Red Wagon Growth Marketing Agency. 25 years in marketing, building AI workflows for local and national brands. Host of the Marketing Master Class podcast."
+location: "Tempe, AZ, USA"
+isElevenLabs: false
+socials:
+  - label: GitHub
+    url: "https://github.com/redwagonagency"
