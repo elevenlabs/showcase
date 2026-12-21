@@ -1,0 +1,66 @@
+---
+title: Local Business Social Ad Kit
+description: Drop in one product photo and your offer. Get back a feed ad, a story ad, a vertical video and a 15 second ad script.
+authorIds:
+  - joe-whyte
+categories:
+  - text-to-speech
+isFeatured: false
+date: "2026-12-20"
+image: /images/local-business-social-ad-kit.png
+demoUrl: https://elevenlabs.io/app/templates/OpIJwGvfMIL5IGO7VnyE
+---
+
+# Local Business Social Ad Kit
+
+## Overview
+
+I've been doing marketing for 25 years, and the ask from local businesses never changes. They've got a special this week and they need ads for it yesterday. Most of them have a phone full of decent product photos and no time to turn them into anything.
+
+So I built this. Upload one photo of your product, menu item or storefront. Type your offer in one line. Hit Generate. You get a full ad set back from that one photo.
+
+It works for restaurants, food trucks, salons, shops, pretty much any small business that runs a weekly promo.
+
+## Key Features
+
+- Two inputs only: a photo and your offer line
+- Square feed ad that keeps your product looking exactly like your photo, with room up top for text
+- Vertical 9:16 story ad from the same photo
+- 4 second vertical video with a slow push in
+- 15 second ad script that keeps your price and details exactly as you typed them
+
+## How It Works
+
+It's a Flow on the ElevenCreative canvas.
+
+1. A script node (Gemini 3.5 Flash) writes a 35 to 40 word voiceover script from your offer line.
+2. Two image nodes (GPT Image 2.5 Sunburst) turn your photo into the feed ad and the story ad. The product stays the same. Only the lighting, background and framing change.
+3. A video node (Veo 3.1 Fast) animates the story ad into a short vertical clip.
+4. In the full Flow, the script also runs through Eleven v4 for the voiceover and Eleven Music adds a 15 second upbeat bed, so you can cut a finished spot.
+
+## Technologies Used
+
+- ElevenLabs ElevenCreative Flows and Templates
+- ElevenLabs Text to Speech (Eleven v4)
+- Eleven Music
+- GPT Image 2.5 Sunburst, Veo 3.1 Fast and Gemini 3.5 Flash inside Flows
+
+## Getting Started
+
+1. Open the template: https://elevenlabs.io/app/templates/OpIJwGvfMIL5IGO7VnyE
+2. Upload a clear photo of your product or storefront. A phone photo is fine.
+3. Type your offer, like: Fresh squeezed lemonade, 2 for $5 this weekend
+4. Hit Generate and download your ads, video and script.
+
+## Demo
+
+The example run is a cup of lemonade on a lemonade trailer counter with the offer "Fresh squeezed lemonade, 2 for $5 this weekend." You can see the outputs on the template page.
+
+## Future Plans
+
+- Get the voiceover and music bed out as direct template outputs
+- Spin off versions for seasonal promos, grand openings and events
+
+## Acknowledgments
+
+Built by me, Joe Whyte, at Red Wagon Growth Marketing Agency. https://redwagon.agency
