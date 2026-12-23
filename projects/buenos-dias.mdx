@@ -1,0 +1,73 @@
+---
+title: Buenos días
+description: A daily Spanish news podcast that an AI agent researches, writes and publishes by itself, voiced with ElevenLabs
+authorIds:
+  - oscar-caballero
+categories:
+  - text-to-speech
+  - agents
+isFeatured: false
+date: "2026-12-23"
+image: /images/buenos-dias.jpg
+demoUrl: https://buenos-dias-podcast.es
+repoUrl: https://github.com/aixy-tech/ai-daily-podcast
+---
+
+# Buenos días
+
+## Overview
+
+Buenos días is a real podcast with no human in the loop. Every weekday morning an agent reads the Spanish press, picks the stories that matter, writes the script, voices it with ElevenLabs and publishes the episode. Recent episodes run between six and nine minutes.
+
+You can listen to it on [the website](https://buenos-dias-podcast.es), [Spotify](https://open.spotify.com/show/20vEJfV9zFCLA82S0ZghdO), [Apple Podcasts](https://podcasts.apple.com/us/podcast/buenos-días/id1796368860) and [Amazon Music](https://music.amazon.es/podcasts/1225fa28-49a7-495f-b9c8-f2504a17a7ac/buenos-d%C3%ADas). The code is open source under the MIT license.
+
+## Key Features
+
+- **A script written to be spoken**: The model writes for the ear and places Eleven v4 audio tags such as `[warmly]`, `[serious]` or `[short pause]` inline, so the host changes tone between a state funeral and a science story.
+- **ElevenLabs through MCP**: There is no ElevenLabs SDK or API key in the repository. The agent discovers the speech tools at runtime and calls them over MCP.
+- **Retries reuse paid audio**: Each speech job is saved before it is polled, and each audio chunk is matched to a fingerprint of its text, voice and model. A retry picks up the saved job instead of generating the speech again.
+- **Sources in the show notes**: Every episode links the original articles behind its stories.
+- **Make it your own show**: Change the list of sources and the editorial instructions and the same pipeline produces a different podcast.
+
+## How It Works
+
+```
+sources ─► gather ─► classify ─► select ─► script ─► voice ─► publish
+```
+
+1. **Gather**: One agent per source (RTVE, El País, 20minutos and El Confidencial) reads its front page and extracts the day's articles.
+2. **Classify and select**: Stories get a category and a relevance score. The same event covered by several outlets is merged, and topics are balanced.
+3. **Script**: A model writes the episode with inline audio tags.
+4. **Voice**: The script is split into chunks and Eleven v4 generates the speech for each one through the ElevenLabs MCP server.
+5. **Publish**: ffmpeg joins the chunks with the intro and exports the MP3. The episode and its show notes go to Cloudflare R2, and a Worker serves the RSS feed that podcast apps read.
+
+A Cloudflare Workflow runs the stages one by one, each with its own retries, so a failure in one stage does not restart the whole episode. Model and tool calls go through [Aixy](https://aixy-gateway.com), the AI gateway I am building, which holds the ElevenLabs connection.
+
+## Technologies Used
+
+- ElevenLabs Text to Speech (Eleven v4 with audio tags) through the ElevenLabs MCP server
+- Aixy for model routing, MCP tools and the agent's production skill
+- Python 3.12, uv and ffmpeg
+- Cloudflare Workers, Workflows, Containers and R2
+
+## Getting Started
+
+You need Python 3.12, uv, ffmpeg and an Aixy account with ElevenLabs and a web reader connected. The [README](https://github.com/aixy-tech/ai-daily-podcast#readme) covers the full setup, including the production skill and the one-click Cloudflare deployment.
+
+```bash
+git clone https://github.com/aixy-tech/ai-daily-podcast.git
+cd ai-daily-podcast
+uv sync
+cp .env.example .env          # fill in AIXY_API_KEY and AIXY_MCP_TOKEN
+
+uv run daily-podcast doctor   # check the configuration and the connectors
+uv run daily-podcast run      # write out/<date>/episode.mp3
+```
+
+## Demo
+
+Play the latest episode at [buenos-dias-podcast.es](https://buenos-dias-podcast.es). The show is in Spanish.
+
+## Future Plans
+
+- Keep the stage checkpoints in R2, so a run can resume even if its container is replaced.
