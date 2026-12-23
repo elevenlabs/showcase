@@ -1,0 +1,58 @@
+---
+title: "STRUGGL: Ironhaven"
+description: A 3D biometric MMORPG where real-life workouts power your RPG stats, scored with a custom 90s cinematic soundtrack via ElevenLabs Music API.
+authorIds:
+  - taha-baziz
+categories:
+  - music
+isFeatured: false
+date: "2026-12-23"
+image: /images/struggl-ironhaven.png
+demoUrl: https://world.struggl.singandclap.com
+---
+
+# STRUGGL: Ironhaven
+
+## Overview
+
+**STRUGGL: Ironhaven** is a live, browser-playable 3D biometric MMORPG built on top of the [STRUGGL](https://struggl.singandclap.com) fitness platform. Instead of grinding in-game XP, your real-life training logs compute your character's 6-axis Hexagon RPG stats (`STR`, `PWR`, `END`, `VOL`, `REC`, `DEF`), directly shaping how your avatar moves, lifts, sprints, and fatigues across a 60 FPS multiplayer coastal archipelago.
+
+To give Ironhaven's 20x archipelago showcase an original, non-looping cinematic identity, we used the **ElevenLabs Music API** to compose a custom 90-second dynamic orchestral-electronic score paced specifically to the world's transitions — from Muscle Beach squats and the Pacific Sky-Pier race to the 400m Olympic Stadium and 44m Alpine Summit twilight flyover — alongside ElevenLabs audio/voice exploration in the STRUGGL platform.
+
+## Key Features
+
+- **Custom ElevenLabs Music API Soundtrack**: Non-looping 90-second cinematic trailer score composed via ElevenLabs Music API and mastered to broadcast loudness (-15 LUFS) to match scene-by-scene pacing across Ironhaven's 60 FPS showcase.
+- **Biometric-to-RPG Stat Engine**: Real-life workouts logged in STRUGGL compute live 6-axis stats (`STR`, `PWR`, `END`, `VOL`, `REC`, `DEF`) that drive emergent **Powerlifter-vs-Runner exhaustion physics** in competitive events.
+- **60 FPS Instanced 3D Open World**: Over 232,000 m² of walkable coastal archipelago in WebGL (Three.js), including the Muscle Beach Gym Hall with live barbell squat animations, a 6-gate timed Pacific Sky-Pier sprint race, an 8-lane 400m Olympic Stadium, a 44m Alpine Summit with a playable Paraglider, Golden-Gate suspension bridges, a 28m Lighthouse, and a 1.8km coastal loop.
+- **Real-Time Multiplayer**: Persistent WebSocket world state hosted on Google Cloud Run (`europe-west1`).
+
+## How It Works
+
+1. **Audio & Scoring Pipeline (ElevenLabs)**: We used the ElevenLabs Music API to generate a bespoke 90-second non-looping composition structured with a measured build, high-energy stadium/race peak, and atmospheric twilight resolution, then normalized and synced it cleanly to our 60 FPS world capture.
+2. **Biometric Backend**: Athlete profiles, workout history, and assets are persisted in **Supabase (Postgres & Storage)**, paired with **Firebase Auth** (`struggl.singandclap.com`) for Google and email/password sign-in.
+3. **3D Client & Multiplayer**: A Three.js WebGL client renders the instanced archipelago at 60 FPS and synchronizes multiplayer avatars, gym animations, races, and paraglider flights over Node.js WebSockets on Google Cloud Run.
+
+## Technologies Used
+
+- **ElevenLabs Music API**: Custom 90-second non-looping cinematic soundtrack generation (and voice/audio features across STRUGGL)
+- **Three.js (WebGL)**: 60 FPS instanced 3D multiplayer open world
+- **Supabase (Postgres & Storage)**: Athlete profiles, workout logs, and biometric RPG stat calculation
+- **Firebase Auth & Google Cloud Run**: Platform authentication and real-time Node.js + WebSocket multiplayer server (`europe-west1`)
+
+## Getting Started
+
+STRUGGL: Ironhaven runs directly in desktop and mobile web browsers — no download required:
+
+1. Explore the live 3D world at [world.struggl.singandclap.com](https://world.struggl.singandclap.com)
+2. Create an athlete profile and log workouts at [struggl.singandclap.com](https://struggl.singandclap.com) to level up your Ironhaven stats
+3. Follow updates on X at [@struggl_ai](https://x.com/struggl_ai)
+
+## Demo
+
+![STRUGGL: Ironhaven — 20x Coastal Archipelago](/images/struggl-ironhaven.png)
+
+## Future Plans
+
+- Expanding dynamic zone-specific ambient music and adaptive race/summit audio cues with ElevenLabs Music & Sound Effects
+- Adding voice-driven multiplayer coaching cues and event commentary inside Ironhaven
+- Expanding archipelago biomes, guild competitions, and seasonal Olympic Stadium leaderboards
